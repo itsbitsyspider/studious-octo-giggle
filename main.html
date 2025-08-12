@@ -1,169 +1,433 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SMM Agency</title>
-    <style>
-        /* ===== Reset & Base Styles ===== */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0f1020" />
+  <title>Lucid SMM — Elevate Your Brand</title>
+  <meta name="description" content="High-performance Social Media Marketing. Smart campaigns, creative content, data-driven growth." />
 
-        body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            background-color: #f9f9f9;
-            color: #333;
-        }
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet" />
 
-        /* ===== Navigation Bar ===== */
-        nav {
-            background: #222;
-            color: #fff;
-            padding: 1rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+  <!-- Vendor CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" rel="stylesheet" />
 
-        nav h1 {
-            font-size: 1.5rem;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-        }
-
-        nav ul li {
-            margin-left: 20px;
-        }
-
-        nav ul li a {
-            color: #fff;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        nav ul li a:hover {
-            color: #ff9800;
-        }
-
-        /* ===== Hero Section ===== */
-        .hero {
-            background: url('https://via.placeholder.com/1600x500') center/cover no-repeat;
-            padding: 4rem;
-            text-align: center;
-            color: white;
-        }
-
-        .hero h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .hero button {
-            background: #ff9800;
-            color: white;
-            padding: 0.75rem 1.5rem;
-            border: none;
-            cursor: pointer;
-            font-size: 1rem;
-            transition: background 0.3s;
-        }
-
-        .hero button:hover {
-            background: #e68900;
-        }
-
-        /* ===== Services Section ===== */
-        .services {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-            padding: 2rem;
-        }
-
-        .service-card {
-            background: white;
-            padding: 1.5rem;
-            text-align: center;
-            border-radius: 10px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            transition: transform 0.3s;
-        }
-
-        .service-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .service-card h3 {
-            margin-bottom: 0.5rem;
-        }
-
-        /* ===== Footer ===== */
-        footer {
-            background: #222;
-            color: white;
-            text-align: center;
-            padding: 1rem;
-            margin-top: 2rem;
-        }
-    </style>
+  <!-- App CSS -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
+  <!-- Backdrop animated grid -->
+  <div class="bg-grid"></div>
 
-    <!-- ===== Navigation ===== -->
-    <nav>
-        <h1>Lucid SMM</h1>
-        <ul>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#contact">Contact</a></li>
+  <!-- Header / Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="logo-dot"></span>
+        <span>Lucid SMM</span>
+      </a>
+      <nav class="nav-links" aria-label="primary">
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#cases">Case Studies</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <button class="btn btn-ghost" id="themeToggle" aria-label="Toggle dark mode"><i class="ri-sun-line" id="themeIcon"></i></button>
+        <a class="btn btn-primary" href="#contact">Get Started</a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#cases">Case Studies</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-primary" href="#contact">Get Started</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero container" id="hero">
+    <div class="hero-content" data-aos="fade-up">
+      <div class="eyebrow">
+        <span class="badge badge-glow"><i class="ri-flashlight-line"></i> AI-Optimized Campaigns</span>
+        <span class="badge"><i class="ri-shield-star-line"></i> Verified Results</span>
+      </div>
+      <h1>Scale your brand with social that sells.</h1>
+      <p>Creative storytelling meets precision targeting. We design, launch, and optimize social campaigns that convert — across every channel.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary btn-lg" href="#pricing">See Pricing</a>
+        <a class="btn btn-ghost btn-lg" href="#cases">View Case Studies</a>
+      </div>
+      <div class="hero-social-proof">
+        <img src="https://dummyimage.com/120x40/1a1b2e/ffffff&text=Brand+One" alt="Brand One" />
+        <img src="https://dummyimage.com/120x40/1a1b2e/ffffff&text=Nova+Tech" alt="Nova Tech" />
+        <img src="https://dummyimage.com/120x40/1a1b2e/ffffff&text=Pixel+Labs" alt="Pixel Labs" />
+        <img src="https://dummyimage.com/120x40/1a1b2e/ffffff&text=Orbit" alt="Orbit" />
+      </div>
+    </div>
+    <div class="hero-art" data-aos="zoom-in" data-aos-delay="100">
+      <div class="glass card tilt">
+        <div class="card-top">
+          <span class="status-dot"></span>
+          <span class="status-dot"></span>
+          <span class="status-dot"></span>
+        </div>
+        <div class="card-body">
+          <h3>Campaign Control</h3>
+          <ul>
+            <li><i class="ri-check-line"></i> Audience Insights</li>
+            <li><i class="ri-check-line"></i> Creative Analytics</li>
+            <li><i class="ri-check-line"></i> ROAS Optimizer</li>
+          </ul>
+        </div>
+      </div>
+      <div class="glass stat">
+        <span class="label">Avg. ROAS</span>
+        <span class="value" data-counter data-target="4.8">0</span>
+        <span class="suffix">x</span>
+      </div>
+      <div class="glass stat alt">
+        <span class="label">CPL Reduction</span>
+        <span class="value" data-counter data-target="62">0</span>
+        <span class="suffix">%</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats">
+    <div class="container stats-grid">
+      <div class="stat-card" data-aos="fade-up">
+        <i class="ri-sparkling-2-line"></i>
+        <div class="num" data-counter data-target="120">0</div>
+        <p>Brands Scaled</p>
+      </div>
+      <div class="stat-card" data-aos="fade-up" data-aos-delay="50">
+        <i class="ri-bar-chart-box-line"></i>
+        <div class="num" data-counter data-target="28">0</div>
+        <p>Avg. Growth (%)</p>
+      </div>
+      <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
+        <i class="ri-global-line"></i>
+        <div class="num" data-counter data-target="17">0</div>
+        <p>Markets Served</p>
+      </div>
+      <div class="stat-card" data-aos="fade-up" data-aos-delay="150">
+        <i class="ri-time-line"></i>
+        <div class="num" data-counter data-target="7">0</div>
+        <p>Years Running</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="section container">
+    <div class="section-head">
+      <h2 data-aos="fade-up">Services</h2>
+      <p data-aos="fade-up" data-aos-delay="50">From content to conversion, we build full-funnel social engines.</p>
+    </div>
+    <div class="cards-grid">
+      <article class="card service tilt" data-aos="fade-up">
+        <i class="ri-magic-line"></i>
+        <h3>Creative Studio</h3>
+        <p>Short-form, carousels, motion graphics, and UGC that speak your brand’s language.</p>
+        <ul class="list">
+          <li><i class="ri-check-line"></i> Brand kits & templates</li>
+          <li><i class="ri-check-line"></i> Multi-format assets</li>
+          <li><i class="ri-check-line"></i> Rapid A/B testing</li>
         </ul>
-    </nav>
+      </article>
+      <article class="card service tilt" data-aos="fade-up" data-aos-delay="50">
+        <i class="ri-advertisement-line"></i>
+        <h3>Paid Social</h3>
+        <p>Laser-targeted campaigns across Meta, TikTok, X, YouTube, and LinkedIn.</p>
+        <ul class="list">
+          <li><i class="ri-check-line"></i> Funnel architecture</li>
+          <li><i class="ri-check-line"></i> Dynamic creatives</li>
+          <li><i class="ri-check-line"></i> Real-time optimization</li>
+        </ul>
+      </article>
+      <article class="card service tilt" data-aos="fade-up" data-aos-delay="100">
+        <i class="ri-pie-chart-2-line"></i>
+        <h3>Analytics & Growth</h3>
+        <p>Data models that predict winners before you waste spend.</p>
+        <ul class="list">
+          <li><i class="ri-check-line"></i> Cohort analysis</li>
+          <li><i class="ri-check-line"></i> Attribution & LTV</li>
+          <li><i class="ri-check-line"></i> Weekly growth sprints</li>
+        </ul>
+      </article>
+      <article class="card service tilt" data-aos="fade-up" data-aos-delay="150">
+        <i class="ri-team-line"></i>
+        <h3>Community & CRM</h3>
+        <p>Retention flows, loyalty loops, and ambassador programs that compound.</p>
+        <ul class="list">
+          <li><i class="ri-check-line"></i> Social CRM setup</li>
+          <li><i class="ri-check-line"></i> Automation & chat</li>
+          <li><i class="ri-check-line"></i> Advocacy mechanics</li>
+        </ul>
+      </article>
+    </div>
+  </section>
 
-    <!-- ===== Hero Section ===== -->
-    <section class="hero">
-        <h2>Grow Your Brand Online</h2>
-        <p>We help businesses thrive with strategic social media marketing.</p>
-        <button onclick="scrollToSection('services')">Explore Services</button>
-    </section>
-
-    <!-- ===== Services Section ===== -->
-    <section id="services" class="services">
-        <div class="service-card">
-            <h3>Content Creation</h3>
-            <p>Engaging, branded visuals & copy for your audience.</p>
+  <!-- Case Studies -->
+  <section id="cases" class="section container">
+    <div class="section-head">
+      <h2 data-aos="fade-up">Case Studies</h2>
+      <p data-aos="fade-up" data-aos-delay="50">Selected wins from our clients across industries.</p>
+    </div>
+    <div class="cases-grid">
+      <article class="case" data-aos="zoom-in">
+        <div class="case-media" style="background-image:url('https://images.unsplash.com/photo-1556761175-b413da4baf72?q=80&w=1600&auto=format&fit=crop');"></div>
+        <div class="case-body">
+          <h3>Fintech SaaS</h3>
+          <p>Reduced CPL by 54% with creative iteration and audience sculpting.</p>
+          <div class="metrics">
+            <span class="metric"><strong>+210%</strong> MQLs</span>
+            <span class="metric"><strong>-54%</strong> CPL</span>
+            <span class="metric"><strong>+3.2x</strong> ROAS</span>
+          </div>
         </div>
-        <div class="service-card">
-            <h3>Social Ads</h3>
-            <p>Targeted campaigns to boost reach and sales.</p>
+      </article>
+      <article class="case" data-aos="zoom-in" data-aos-delay="50">
+        <div class="case-media" style="background-image:url('https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=1600&auto=format&fit=crop');"></div>
+        <div class="case-body">
+          <h3>D2C Cosmetics</h3>
+          <p>UGC-first ads pushed repeat purchases and subscription adoption.</p>
+          <div class="metrics">
+            <span class="metric"><strong>+68%</strong> AOV</span>
+            <span class="metric"><strong>+142%</strong> Repeat</span>
+            <span class="metric"><strong>+4.1x</strong> ROAS</span>
+          </div>
         </div>
-        <div class="service-card">
-            <h3>Analytics & Growth</h3>
-            <p>Track, measure, and optimize for better results.</p>
+      </article>
+      <article class="case" data-aos="zoom-in" data-aos-delay="100">
+        <div class="case-media" style="background-image:url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1600&auto=format&fit=crop');"></div>
+        <div class="case-body">
+          <h3>B2B DevTools</h3>
+          <p>Video-first LinkedIn campaigns drove SQLs at 38% lower cost.</p>
+          <div class="metrics">
+            <span class="metric"><strong>+3.6x</strong> CTR</span>
+            <span class="metric"><strong>-38%</strong> SQL CPL</span>
+            <span class="metric"><strong>+2.9x</strong> ROAS</span>
+          </div>
         </div>
-    </section>
+      </article>
+    </div>
+  </section>
 
-    <!-- ===== Footer ===== -->
-    <footer>
-        <p>&copy; 2025 Lucid SMM. All Rights Reserved.</p>
-    </footer>
+  <!-- Pricing -->
+  <section id="pricing" class="section container">
+    <div class="section-head">
+      <h2 data-aos="fade-up">Pricing</h2>
+      <p data-aos="fade-up" data-aos-delay="50">Straightforward plans that scale with you.</p>
+    </div>
+    <div class="billing-toggle" data-aos="fade-up" aria-label="Billing toggle">
+      <span>Monthly</span>
+      <label class="switch">
+        <input type="checkbox" id="billingSwitch" />
+        <span class="slider"></span>
+      </label>
+      <span>Yearly <span class="save">save 20%</span></span>
+    </div>
+    <div class="pricing-grid">
+      <article class="card price" data-aos="fade-up">
+        <h3>Starter</h3>
+        <p>For early-stage brands validating social.</p>
+        <div class="price-tag"><span class="currency">$</span><span class="amount" data-monthly="899" data-yearly="719">899</span><span class="period">/mo</span></div>
+        <ul class="list">
+          <li><i class="ri-check-line"></i> 8 posts/mo + 2 reels</li>
+          <li><i class="ri-check-line"></i> 1 channel</li>
+          <li><i class="ri-check-line"></i> Basic reporting</li>
+        </ul>
+        <a class="btn btn-primary w-full" href="#contact">Choose Starter</a>
+      </article>
+      <article class="card price featured" data-aos="fade-up" data-aos-delay="50">
+        <div class="popular">Most Popular</div>
+        <h3>Growth</h3>
+        <p>Scale creative and spend with confidence.</p>
+        <div class="price-tag"><span class="currency">$</span><span class="amount" data-monthly="1999" data-yearly="1599">1999</span><span class="period">/mo</span></div>
+        <ul class="list">
+          <li><i class="ri-check-line"></i> 16 posts/mo + 6 reels</li>
+          <li><i class="ri-check-line"></i> 2–3 channels</li>
+          <li><i class="ri-check-line"></i> Weekly growth sprints</li>
+          <li><i class="ri-check-line"></i> Paid social management</li>
+        </ul>
+        <a class="btn btn-primary w-full" href="#contact">Choose Growth</a>
+      </article>
+      <article class="card price" data-aos="fade-up" data-aos-delay="100">
+        <h3>Performance</h3>
+        <p>Advanced data + creative engine for proven scale.</p>
+        <div class="price-tag"><span class="currency">$</span><span class="amount" data-monthly="3999" data-yearly="3199">3999</span><span class="period">/mo</span></div>
+        <ul class="list">
+          <li><i class="ri-check-line"></i> Unlimited iterations</li>
+          <li><i class="ri-check-line"></i> 4+ channels</li>
+          <li><i class="ri-check-line"></i> Dedicated strategist</li>
+          <li><i class="ri-check-line"></i> Attribution & LTV</li>
+        </ul>
+        <a class="btn btn-primary w-full" href="#contact">Choose Performance</a>
+      </article>
+    </div>
+  </section>
 
-    <!-- ===== JavaScript ===== -->
-    <script>
-        function scrollToSection(id) {
-            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
-        }
-    </script>
+  <!-- Testimonials -->
+  <section id="testimonials" class="section container">
+    <div class="section-head">
+      <h2 data-aos="fade-up">What clients say</h2>
+      <p data-aos="fade-up" data-aos-delay="50">Real results, real voices.</p>
+    </div>
+    <div class="swiper testimonials-swiper" data-aos="fade-up">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide testimonial">
+          <div class="quote">“Lucid rebuilt our paid social from scratch. We hit CAC targets within 3 weeks and kept scaling.”</div>
+          <div class="author"><img src="https://i.pravatar.cc/80?img=12" alt="avatar" /><div><strong>Aleena Park</strong><span>CMO, NovaTech</span></div></div>
+        </div>
+        <div class="swiper-slide testimonial">
+          <div class="quote">“Their creative testing cadence is unmatched. We finally know what actually moves revenue.”</div>
+          <div class="author"><img src="https://i.pravatar.cc/80?img=32" alt="avatar" /><div><strong>Jordan Miles</strong><span>Founder, D2C Beauty</span></div></div>
+        </div>
+        <div class="swiper-slide testimonial">
+          <div class="quote">“Best B2B social we’ve run. The LinkedIn motion content crushed lead quality.”</div>
+          <div class="author"><img src="https://i.pravatar.cc/80?img=7" alt="avatar" /><div><strong>Priya Singh</strong><span>VP Demand Gen, DevCo</span></div></div>
+        </div>
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process" class="section container">
+    <div class="section-head">
+      <h2 data-aos="fade-up">How we work</h2>
+      <p data-aos="fade-up" data-aos-delay="50">A repeatable playbook designed for compounding growth.</p>
+    </div>
+    <ol class="timeline">
+      <li data-aos="fade-right"><span class="step">1</span><div><h4>Discovery & Goals</h4><p>Deep-dive audit and roadmap aligned to targets.</p></div></li>
+      <li data-aos="fade-right" data-aos-delay="50"><span class="step">2</span><div><h4>Creative Engine</h4><p>Storylines and assets that earn attention.</p></div></li>
+      <li data-aos="fade-right" data-aos-delay="100"><span class="step">3</span><div><h4>Launch & Learn</h4><p>Rapid testing cycles to find signal fast.</p></div></li>
+      <li data-aos="fade-right" data-aos-delay="150"><span class="step">4</span><div><h4>Scale</h4><p>Double down across channels with confidence.</p></div></li>
+    </ol>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section container">
+    <div class="section-head">
+      <h2 data-aos="fade-up">FAQ</h2>
+      <p data-aos="fade-up" data-aos-delay="50">Everything you need to know.</p>
+    </div>
+    <div class="accordion" data-aos="fade-up">
+      <div class="item">
+        <button class="trigger"><span>Which platforms do you manage?</span><i class="ri-add-line"></i></button>
+        <div class="content"><p>Meta (FB/IG), TikTok, X, YouTube, LinkedIn. We’ll prioritize where your customers are.</p></div>
+      </div>
+      <div class="item">
+        <button class="trigger"><span>Is there a minimum term?</span><i class="ri-add-line"></i></button>
+        <div class="content"><p>Month-to-month with a 30-day notice. We earn retention through performance.</p></div>
+      </div>
+      <div class="item">
+        <button class="trigger"><span>Do you produce content?</span><i class="ri-add-line"></i></button>
+        <div class="content"><p>Yes. In-house creative plus a vetted UGC network for on-brand assets.</p></div>
+      </div>
+      <div class="item">
+        <button class="trigger"><span>How soon can we start?</span><i class="ri-add-line"></i></button>
+        <div class="content"><p>Kickoffs typically start within 7–10 days after onboarding.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section container">
+    <div class="section-head">
+      <h2 data-aos="fade-up">Let’s talk growth</h2>
+      <p data-aos="fade-up" data-aos-delay="50">Tell us about your goals. We’ll get back within 24 hours.</p>
+    </div>
+    <div class="contact-grid" data-aos="fade-up">
+      <form id="contactForm" class="card form">
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" required placeholder="Your full name" />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required placeholder="you@company.com" />
+        </div>
+        <div class="field">
+          <label for="budget">Monthly ad budget</label>
+          <select id="budget" name="budget" required>
+            <option value="" disabled selected>Select range</option>
+            <option value="0-5k">$0–$5k</option>
+            <option value="5k-20k">$5k–$20k</option>
+            <option value="20k-50k">$20k–$50k</option>
+            <option value=">50k">$50k+</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">What are you trying to achieve?</label>
+          <textarea id="message" name="message" rows="4" placeholder="Share context, targets, timelines..." required></textarea>
+        </div>
+        <button class="btn btn-primary w-full" type="submit">Request Proposal</button>
+      </form>
+      <div class="card contact-aside">
+        <div class="aside-row"><i class="ri-time-line"></i><div><strong>Response time</strong><span>~24 hours</span></div></div>
+        <div class="aside-row"><i class="ri-mail-line"></i><div><strong>Email</strong><span>hello@lucidsmm.com</span></div></div>
+        <div class="aside-row"><i class="ri-map-pin-2-line"></i><div><strong>HQ</strong><span>Remote • Global</span></div></div>
+        <div class="mini-map">
+          <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?q=80&w=1200&auto=format&fit=crop" alt="map" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand brand-footer" href="#top"><span class="logo-dot"></span> Lucid SMM</a>
+        <p class="muted">Performance-first social. We plan, produce, and scale content that compounds growth.</p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h5>Company</h5>
+          <a href="#services">Services</a>
+          <a href="#cases">Case Studies</a>
+          <a href="#pricing">Pricing</a>
+        </div>
+        <div>
+          <h5>Resources</h5>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+          <a href="#top">Get Started</a>
+        </div>
+        <div>
+          <h5>Social</h5>
+          <a href="#"><i class="ri-linkedin-box-line"></i> LinkedIn</a>
+          <a href="#"><i class="ri-twitter-x-line"></i> X</a>
+          <a href="#"><i class="ri-instagram-line"></i> Instagram</a>
+        </div>
+      </div>
+    </div>
+    <div class="container subfooter">
+      <span>© <span id="year"></span> Lucid SMM. All rights reserved.</span>
+      <a href="#top" class="to-top" id="toTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></a>
+    </div>
+  </footer>
+
+  <!-- Vendors -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+
+  <!-- App JS -->
+  <script defer src="assets/js/app.js"></script>
 </body>
 </html>
